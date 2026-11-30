@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pras Studio — Reservasi Studio Musik (Cash di Tempat)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col">
+    <header class="border-b border-zinc-800 bg-zinc-900/80 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+            <div>
+                <h1 class="text-xl font-extrabold tracking-wide text-amber-400">PRAS STUDIO</h1>
+                <p class="text-xs text-zinc-400">Karang Rejo RT 3 RW 3, Sidomukti, Kota Salatiga • WA Admin: 083120030782</p>
+            </div>
+            <button type="button" onclick="openAdminModal()"
+                class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 transition">
+                Panel Admin
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 space-y-10 flex-1 w-full">
+        <div class="rounded-xl bg-amber-500/10 border border-amber-500/40 p-4 text-sm text-amber-200">
+            <strong>Reservasi &amp; Pembayaran Cash:</strong> Pesan jadwal ruangan secara online, lalu bayar secara <strong>tunai (Cash)</strong> langsung di meja resepsionis sebelum sesi dimulai.
+        </div>
+
+        <div id="alertBox" class="hidden"></div>
+
+        <div id="tiketKonfirmasi" class="hidden"></div>
+
+        <section class="space-y-4">
+            <div>
+                <h2 class="text-2xl font-bold">Pilihan Ruangan &amp; Peralatan Musik</h2>
+                <p class="text-sm text-zinc-400">Tarif per jam berlaku untuk seluruh sesi dan dibayarkan tunai (Cash) di lokasi.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-amber-500/15 text-amber-300">Latihan Band Harian</span>
+                        <h3 class="text-xl font-bold">Ruang Reguler</h3>
+                        <p class="text-2xl font-extrabold text-amber-400">
+                            Rp 100.000 <span class="text-sm font-normal text-zinc-400">/ jam</span>
+                        </p>
+                        <div class="pt-2 border-t border-zinc-800">
+                            <p class="text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-2">Daftar Alat Tersedia:</p>
+                            <ul class="text-sm text-zinc-300 space-y-1.5 list-disc list-inside">
+                                <li>1 Set Drum Akustik Standar + Cymbal &amp; Pedal</li>
+                                <li>2 Gitar Elektrik + 1 Bass Elektrik</li>
+                                <li>Ampli Gitar &amp; Ampli Bass Studio</li>
+                                <li>2 Microphone Vokal + Stand &amp; Kabel</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <a href="#form-reservasi" onclick="selectRoom('reguler')"
+                        class="text-center py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition">
+                        Pilih Ruang Reguler
+                    </a>
+                </div>
+
+                <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-amber-500/15 text-amber-300">Performa &amp; Recording Dasar</span>
+                        <h3 class="text-xl font-bold">Ruang VIP</h3>
+                        <p class="text-2xl font-extrabold text-amber-400">
+                            Rp 200.000 <span class="text-sm font-normal text-zinc-400">/ jam</span>
+                        </p>
+                        <div class="pt-2 border-t border-zinc-800">
+                            <p class="text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-2">Daftar Alat Tersedia:</p>
+                            <ul class="text-sm text-zinc-300 space-y-1.5 list-disc list-inside">
+                                <li>1 Set Drum Mapex/Tama + Double Pedal</li>
+                                <li>Head Cabinet Gitar &amp; Ampli Bass Premium</li>
+                                <li>Keyboard / Synthesizer 61-Keys</li>
+                                <li>3 Microphone Vokal + Digital Mixer 16-Channel</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <a href="#form-reservasi" onclick="selectRoom('vip')"
+                        class="text-center py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition">
+                        Pilih Ruang VIP
+                    </a>
+                </div>
+
+                <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-amber-500/15 text-amber-300">Full Pro &amp; Live Session</span>
+                        <h3 class="text-xl font-bold">Ruang VVIP</h3>
+                        <p class="text-2xl font-extrabold text-amber-400">
+                            Rp 300.000 <span class="text-sm font-normal text-zinc-400">/ jam</span>
+                        </p>
+                        <div class="pt-2 border-t border-zinc-800">
+                            <p class="text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-2">Daftar Alat Tersedia:</p>
+                            <ul class="text-sm text-zinc-300 space-y-1.5 list-disc list-inside">
+                                <li>1 Set Drum Flagship + Cymbal Pro Set</li>
+                                <li>Gitar &amp; Bass Pilihan + Head Cabinet High-Gain</li>
+                                <li>Stage Piano / Synthesizer Pro</li>
+                                <li>Digital Mixer Pro + Multi-track Live Recording &amp; In-Ear Monitor</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <a href="#form-reservasi" onclick="selectRoom('vvip')"
+                        class="text-center py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition">
+                        Pilih Ruang VVIP
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="form-reservasi" class="grid lg:grid-cols-3 gap-8 items-start">
+            <form id="bookingForm" class="lg:col-span-2 rounded-2xl bg-zinc-900 border border-zinc-800 p-6 space-y-5">
+                <div>
+                    <h2 class="text-xl font-bold">Formulir Pemesanan Jadwal</h2>
+                    <p class="text-xs text-zinc-400 mt-1">Metode pembayaran: <strong class="text-amber-300">Cash / Tunai di Tempat</strong>.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">Nama Pemesan / Band</label>
+                        <input type="text" name="customer_name" required placeholder="Contoh: Band Senja"
+                            class="w-full rounded-lg bg-zinc-950 border border-zinc-700 focus:border-amber-400 focus:outline-none px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">Nomor WhatsApp</label>
+                        <input type="text" name="whatsapp" required placeholder="Contoh: 081234567890"
+                            class="w-full rounded-lg bg-zinc-950 border border-zinc-700 focus:border-amber-400 focus:outline-none px-3 py-2 text-sm">
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">Tipe Ruangan</label>
+                        <select id="room_type" name="room_type" onchange="recalcTotal()"
+                            class="w-full rounded-lg bg-zinc-950 border border-zinc-700 focus:border-amber-400 focus:outline-none px-3 py-2 text-sm">
+                            <option value="reguler">Reguler (Rp 100.000/jam)</option>
+                            <option value="vip">VIP (Rp 200.000/jam)</option>
+                            <option value="vvip">VVIP (Rp 300.000/jam)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">Tanggal Main</label>
+                        <input type="date" name="booking_date" required
+                            class="w-full rounded-lg bg-zinc-950 border border-zinc-700 focus:border-amber-400 focus:outline-none px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">Jam Mulai</label>
+                        <input type="time" name="start_time" value="14:00" required
+                            class="w-full rounded-lg bg-zinc-950 border border-zinc-700 focus:border-amber-400 focus:outline-none px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">Durasi (Jam)</label>
+                        <input id="duration_hours" type="number" name="duration_hours" min="1" max="12" value="2" oninput="recalcTotal()" required
+                            class="w-full rounded-lg bg-zinc-950 border border-zinc-700 focus:border-amber-400 focus:outline-none px-3 py-2 text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-zinc-400 mb-1">Catatan Tambahan (Opsional)</label>
+                    <textarea name="notes" rows="2" placeholder="Kebutuhan mic tambahan, permintaan alat, dll."
+                        class="w-full rounded-lg bg-zinc-950 border border-zinc-700 focus:border-amber-400 focus:outline-none px-3 py-2 text-sm"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-zinc-800">
+                    <div>
+                        <span class="text-xs text-zinc-400 block">Estimasi Total Bayar (Cash di Tempat)</span>
+                        <span id="total_display" class="text-2xl font-extrabold text-amber-400">Rp 200.000</span>
+                    </div>
+                    <button type="submit"
+                        class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition">
+                        Pesan Jadwal Sekarang
+                    </button>
+                </div>
+            </form>
+
+            <aside class="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
+                <div>
+                    <h3 class="font-bold text-lg">Jadwal Terisi Aktif</h3>
+                    <p class="text-xs text-zinc-400">Data langsung dari database studio_pras.</p>
+                </div>
+                <div id="bookedSlotsList" class="space-y-2.5 max-h-96 overflow-y-auto pr-1">
+                    <p class="text-sm text-zinc-400">Memuat jadwal...</p>
+                </div>
+            </aside>
+        </section>
+
+        <section id="adminPanel" class="hidden rounded-2xl bg-zinc-900 border border-amber-500/40 p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl font-bold text-amber-400">Panel Admin Pras Studio</h2>
+                    <p class="text-xs text-zinc-400">Kelola reservasi tunai (Cash) di database studio_pras</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="api.php?scope=admin&export=csv"
+                        class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700">
+                        Export CSV
+                    </a>
+                    <button type="button" onclick="handleAdminLogout()"
+                        class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-red-600/80 hover:bg-red-600">
+                        Keluar
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4">
+                <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-4">
+                    <div class="text-xs text-zinc-400">Total Reservasi</div>
+                    <div id="statTotal" class="text-2xl font-bold mt-1">0</div>
+                </div>
+                <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-4">
+                    <div class="text-xs text-zinc-400">Menunggu Konfirmasi</div>
+                    <div id="statPending" class="text-2xl font-bold text-amber-400 mt-1">0</div>
+                </div>
+                <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-4">
+                    <div class="text-xs text-zinc-400">Kas Cash (Confirmed &amp; Completed)</div>
+                    <div id="statCash" class="text-2xl font-bold text-emerald-400 mt-1">Rp 0</div>
+                </div>
+            </div>
+
+            <div class="rounded-xl bg-zinc-950 border border-zinc-800 overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-zinc-900 text-zinc-400 text-xs uppercase">
+                        <tr>
+                            <th class="p-3">Kode</th>
+                            <th class="p-3">Pemesan &amp; WA</th>
+                            <th class="p-3">Ruang</th>
+                            <th class="p-3">Jadwal</th>
+                            <th class="p-3">Total Cash</th>
+                            <th class="p-3">Status</th>
+                            <th class="p-3">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminBookingsBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-zinc-800 bg-zinc-900/60 py-6 px-4 text-center text-xs text-zinc-400 space-y-1">
+        <p class="font-semibold text-zinc-300">Pras Studio</p>
+        <p>Karang Rejo RT 3 RW 3, Sidomukti, Kota Salatiga • WhatsApp Admin: 083120030782</p>
+        <p>Layanan Reservasi Jadwal • Pembayaran Tunai (Cash) di Lokasi</p>
+    </footer>
+
+    <div id="adminModal" class="hidden fixed inset-0 bg-black/75 flex items-center justify-center p-4 z-50">
+        <div class="bg-zinc-900 border border-zinc-700 rounded-2xl p-6 max-w-sm w-full space-y-4">
+            <div>
+                <h3 class="font-bold text-lg">Login Panel Admin</h3>
+                <p class="text-xs text-zinc-400">Masukkan PIN admin (default: 1234).</p>
+            </div>
+            <form id="adminLoginForm" class="space-y-3">
+                <input type="password" name="pin" placeholder="PIN Admin (1234)" required
+                    class="w-full rounded-lg bg-zinc-950 border border-zinc-700 focus:border-amber-400 focus:outline-none px-3 py-2 text-sm">
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeAdminModal()"
+                        class="px-3.5 py-2 text-xs rounded-lg bg-zinc-800 hover:bg-zinc-700">Batal</button>
+                    <button type="submit"
+                        class="px-4 py-2 text-xs rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold">Masuk</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.querySelector('#bookingForm input[name="booking_date"]');
+            if (dateInput && !dateInput.value) {
+                dateInput.value = new Date().toISOString().split('T')[0];
+            }
+        });
+    </script>
+</body>
+</html>

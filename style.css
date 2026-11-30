@@ -1,0 +1,47 @@
+/* ==========================================================================
+PRAS STUDIO - CUSTOM STYLESHEET
+========================================================================== */
+
+/* Warna latar utama & tipografi dasar */
+body {
+background-color: #09090b;
+color: #f4f4f5;
+}
+
+/* Efek kartu kaca transparan (Glassmorphism) */
+.glass-card {
+background: rgba(24, 24, 29, 0.75);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Efek cahaya emas untuk paket unggulan (VIP) */
+.gold-glow {
+box-shadow: 0 0 30px -5px rgba(245, 158, 11, 0.25);
+}
+
+/* Kustomisasi ikon kalender date-picker agar terlihat jelas di tema gelap */
+input[type="date"]::-webkit-calendar-picker-indicator {
+filter: invert(1);
+cursor: pointer;
+}
+
+/* Kustomisasi scrollbar halus pada daftar jadwal */
+#bookingListContainer::-webkit-scrollbar {
+width: 6px;
+}
+
+#bookingListContainer::-webkit-scrollbar-track {
+background: rgba(24, 24, 27, 0.5);
+border-radius: 8px;
+}
+
+#bookingListContainer::-webkit-scrollbar-thumb {
+background: #3f3f46;
+border-radius: 8px;
+}
+
+#bookingListContainer::-webkit-scrollbar-thumb:hover {
+background: #f59e0b;
+}
